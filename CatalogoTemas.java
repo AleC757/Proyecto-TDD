@@ -31,4 +31,27 @@ public class CatalogoTemas
             catalogoTemas.add(tema);
         }
     }
+
+    public boolean estaDisponible(Tema tema, Estudiante estudiante) {
+        int indice = catalogoTemas.indexOf(tema);
+        if (indice <= 0) {
+            return indice == 0;
+        }
+
+        Tema temaAnterior = catalogoTemas.get(indice - 1);
+        return estudiante != null && estudiante.getProgreso(temaAnterior) == 100;
+    }
+
+    public Tema siguienteTema(Estudiante estudiante) {
+        if (estudiante == null) {
+            return null;
+        }
+
+        for (Tema tema : catalogoTemas) {
+            if (estudiante.getProgreso(tema) < 100) {
+                return tema;
+            }
+        }
+        return null;
+    }
 }

@@ -31,3 +31,24 @@ caps de pantalla,  hay que instalar para que funcione y dar un little ejemplo
 Examen: SOLO USAR CUANDO HAY DEPENDENCIA
 para el proyecto,Usar para un escenario puede ser uno dos o tres mock objects , tiene 
 que estar en nuestro unit test, no mock 
+
+
+### Cómo funcionan los mocks
+
+Los métodos que se van a simular deben estar declarados en la clase o interfaz para que Java pueda compilar la prueba. La implementación real puede seguir pendiente. Con Mockito puedes configurar qué valor devuelve el mock cuando se llama a uno de sus métodos.
+
+```java
+when(generador.generar()).thenReturn(90);
+```
+
+### Para qué sirve `verify()`
+
+Si el método que estás probando llama a un método del objeto simulado, `verify()` te permite comprobar **qué método llamó, con qué argumentos y cuántas veces**.
+
+```java
+verify(enemigo).recibirDamage(50);
+```
+
+En nuestro RPG, esa línea comprueba que `Combate.atacar()` llamó una vez a `recibirDamage()` con `50` como argumento. En cambio, `assertEquals(50, damage)` comprueba el valor que **devolvió** `atacar()`.
+ 
+Eso también ayuda al trabajar en equipo. Si acuerdan primero la interfaz, tú puedes programar Combate mientras tu compañero escribe GeneradorAleatorioReal. En su proyecto, la interfaz les permite acordar esa parte desde el principio y conectar la implementación después.

@@ -2,6 +2,7 @@
 /*import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;*/
 import org.junit.jupiter.api.Test;
+import java.util.List;
 
 public class TemaTest {
     @Test
@@ -40,22 +41,23 @@ public class TemaTest {
 
     @Test
     public void testAgregarLeccionNullLanzaExcepcion() {
+  
         Tema tema = new Tema("Grafos");
-        assertAll(
-                () -> assertThrows(IllegalArgumentException.class, () -> {
-                    tema.agregarLeccion(null);
-                }),
-                () -> assertTrue(tema.getLecciones().isEmpty()));
+        IllegalArgumentException excepcion = assertThrows(
+            IllegalArgumentException.class,
+            ()-> tema.agregarLeccion(null));
+        assertEquals("La leccion no puede estar vacia", excepcion.getMessage());
     }
 
     @Test
-    public void testAgregarEjercicioLoIncluyeEnLaLista() {
-        Tema tema = new Tema("Busqueda Binaria");
-        Ejercicio ejercicio = new Ejercicio("Contenido valido", "Contenido valido", Dificultad.DIFICIL);
-        tema.agregarEjercicio(ejercicio);
-        assertAll(
-                () -> assertEquals(1, tema.getEjercicios().size()),
-                () -> assertTrue(tema.getEjercicios().contains(ejercicio)));
+    public void testAgregarLeccionRepetida() {
+        Tema tema = new Tema("Grafos");
+        Leccion bfs = new Leccion("BFS", "BFS significa Breadth-First Search");
+        tema.agregarLeccion(bfs);
+        tema.agregarLeccion(bfs);
+        assertEquals(1, tema.getLecciones().size());
     }
+
+
 
 }

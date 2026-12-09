@@ -27,10 +27,13 @@ public class Tema {
     }
 
     public void agregarLeccion(Leccion leccion) {
-        if (leccion == null) {
+        if(leccion==null){
             throw new IllegalArgumentException("La leccion no puede estar vacia");
         }
-        lecciones.add(leccion);
+        
+        if (!lecciones.contains(leccion)) {
+            lecciones.add(leccion);
+        }
     }
 
     public void agregarEjercicio(Ejercicio ejercicio) {

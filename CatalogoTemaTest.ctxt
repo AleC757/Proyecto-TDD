@@ -1,8 +1,12 @@
 #BlueJ class context
-#Mon Nov 23 10:01:36 BOT 2026
+#Tue Dec 08 22:50:35 BOT 2026
 comment0.target=CatalogoTemaTest
 comment1.target=void testAgregarTemaLoIncluyeEnElCatalogo()
 comment2.target=void testSiSeBuscaUnTemaConNombreExistenteSeDevuelveElMismo()
 comment3.target=void testSiSeBuscaUnTemaConNombreInexistenteDevuelveNulo()
 comment4.target=void testAgregarTemasConElMismoNombreAlCatalogoEvitaDuplicados()
-numComments=5
+comment5.target=void testPrimerTemaEstaDisponibleParaEstudianteNuevo()
+comment6.target=void testSegundoTemaBloqueadoSiElAnteriorEstaIncompleto()
+comment7.target=void testSegundoTemaSeDesbloqueaAlCompletarElAnterior()
+comment8.target=void testSugiereElPrimerTemaPendiente()
+numComments=9
