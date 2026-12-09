@@ -1,5 +1,5 @@
 #BlueJ class context
-#Thu Nov 19 09:54:51 BOT 2026
+#Tue Dec 08 23:05:38 BOT 2026
 comment0.target=Leccion
 comment1.params=titulo contenido
 comment1.target=Leccion(java.lang.String, java.lang.String)
