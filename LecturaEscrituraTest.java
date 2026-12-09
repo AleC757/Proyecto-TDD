@@ -13,16 +13,11 @@ public class LecturaEscrituraTest {
     Path directorioTemporal;
 
     @Test
-    public void test1() throws IOException {
-        // Arrange
+    public void testGuardarEstudianteCreaElArchivo() throws IOException {
         Path archivo = directorioTemporal.resolve("estudiantes.txt");
         LecturaEscritura persistencia = new LecturaEscritura(archivo);
         Estudiante ana = new Estudiante("Ana", "ana@mail.com");
-
-        // Act
         persistencia.guardar(ana);
-
-        // Assert
         assertTrue(Files.exists(archivo));
     }
 

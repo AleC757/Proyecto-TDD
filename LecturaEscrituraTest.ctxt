@@ -1,7 +1,10 @@
 #BlueJ class context
-#Wed Dec 09 09:53:36 BOT 2026
+#Wed Dec 09 18:53:03 BOT 2026
 comment0.target=LecturaEscrituraTest
-comment1.target=void testGuardarEstudianteCreaElArchivo()
-comment2.target=void test1()
-comment3.target=void testGuardarDosEstudiantesCreaArchivoYConservaAmbasLineas()
-numComments=4
+comment1.target=void test1()
+comment2.target=void testGuardarEstudianteEscribeSuLinea()
+comment3.target=void testCargarRecreaDosEstudiantes()
+comment4.target=void testCargarArchivoInexistenteDevuelveListaVacia()
+comment5.target=void testCargarOmiteLineasInvalidas()
+comment6.target=void testGuardarDosEstudiantesCreaArchivoYConservaAmbasLineas()
+numComments=7
