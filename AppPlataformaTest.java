@@ -6,10 +6,23 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public class AppPlataformaTest {
+    @Test
+    public void test1(@TempDir Path directorio) throws IOException {
+        Path archivo = directorio.resolve("estudiantes.txt");
+        LecturaEscritura persistencia = new LecturaEscritura(archivo);
+        persistencia.guardar(new Estudiante("Ana", "ana@mail.com"));
+
+        AppPlataforma app = AppPlataforma.iniciar(archivo);
+
+        assertEquals("Ana", app.iniciarSesion("ana@mail.com").getNombre());
+    }
+
     @Test
     public void testIniciarSesionRecuperaAlEstudianteConSuProgreso() throws IOException {
         // Arrange

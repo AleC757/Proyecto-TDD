@@ -13,7 +13,7 @@ public class LecturaEscrituraTest {
     Path directorioTemporal;
 
     @Test
-    public void testGuardarEstudianteCreaElArchivo() throws IOException {
+    public void test1() throws IOException {
         // Arrange
         Path archivo = directorioTemporal.resolve("estudiantes.txt");
         LecturaEscritura persistencia = new LecturaEscritura(archivo);
@@ -27,7 +27,7 @@ public class LecturaEscrituraTest {
     }
 
     @Test
-    public void test1() throws IOException {
+    public void testGuardarEstudianteEscribeSuLinea() throws IOException {
         Path archivo = Files.createFile(directorioTemporal.resolve("estudiantes.txt"));
         LecturaEscritura persistencia = new LecturaEscritura(archivo);
         Estudiante ana = new Estudiante("Ana", "ana@mail.com");
@@ -35,6 +35,39 @@ public class LecturaEscrituraTest {
         persistencia.guardar(ana);
 
         assertEquals(List.of("Ana\tana@mail.com"), Files.readAllLines(archivo));
+    }
+
+    @Test
+    public void testCargarRecreaDosEstudiantes() throws IOException {
+        Path archivo = directorioTemporal.resolve("estudiantes.txt");
+        Files.write(archivo, List.of("Ana\tana@mail.com", "Luis\tluis@mail.com"));
+
+        List<Estudiante> estudiantes = new LecturaEscritura(archivo).cargar();
+
+        assertEquals(2, estudiantes.size());
+        assertEquals("Ana", estudiantes.get(0).getNombre());
+        assertEquals("ana@mail.com", estudiantes.get(0).getCorreo());
+        assertEquals("Luis", estudiantes.get(1).getNombre());
+        assertEquals("luis@mail.com", estudiantes.get(1).getCorreo());
+    }
+
+    @Test
+    public void testCargarArchivoInexistenteDevuelveListaVacia() throws IOException {
+        Path archivo = directorioTemporal.resolve("inexistente.txt");
+
+        assertTrue(new LecturaEscritura(archivo).cargar().isEmpty());
+    }
+
+    @Test
+    public void testCargarOmiteLineasInvalidas() throws IOException {
+        Path archivo = directorioTemporal.resolve("estudiantes.txt");
+        Files.write(archivo, List.of("Incompleta", "Ana\tana@mail.com", "Luis\t",
+                "Eva\tcorreo-invalido", "Omar\tomar@mail.com\textra", "Lia\tlia@mail.com"));
+
+        List<Estudiante> estudiantes = new LecturaEscritura(archivo).cargar();
+
+        assertEquals(List.of("ana@mail.com", "lia@mail.com"),
+                estudiantes.stream().map(Estudiante::getCorreo).toList());
     }
 
     @Test
